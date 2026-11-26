@@ -5,11 +5,12 @@
 
 static const std::wstring targetProcessName = L"Cubic.exe";
 
-// Player base: "Cubic.exe"+00301A28
-static constexpr uintptr_t moduleBaseOffset = 0x00301A20; // Typically this wil be updated every steam update, but the offsets are usually stable. Check this first.
+// Player base pointer: "Cubic.exe"+002F9A28
+static constexpr uintptr_t moduleBaseOffset = 0x002F9A28;
 static constexpr uintptr_t playerSizeOffset = 0x4AC;
 static constexpr uintptr_t jumpPotentialOffset = 0x478;
 
+// Player position and realm size offsets (relative to player base pointer read from module+moduleBaseOffset)
 // West/East (X) and North/South (Z) position floats — there are multiple entries each. Use the first for display,
 // write to all entries when changing position so the game picks up the new coordinates.
 static constexpr uintptr_t posWestEastOffsets[] = {
@@ -25,19 +26,16 @@ static constexpr uintptr_t posHeightOffsets[] = {
     0xC8, 0xC4, 0xC0, 0xBC, 0xB8, 0xB4, 0xB0, 0xAC, 0xA8, 0xA4, 0xA0, 0x9C
 };
 
+// Map max sizes (floats). Note: north/south has extra padding +82.5, west/east padding +12.5
+// Map max sizes removed - only position offsets are needed
 
 // Client-side hide name byte offset (0 = visible, 1 = hidden)
 static constexpr uintptr_t hideNameOffset = 0x1224;
 
-// Other base 
-static constexpr uintptr_t cubitsBaseOffset = 0x00301A28; // Typically this wil be updated every steam update, but the offsets are usually stable. Check this first.
+// In-game currency offsets (relative to module + cubitsBaseOffset)
+static constexpr uintptr_t cubitsBaseOffset = 0x002F9A30;
 static constexpr uintptr_t cubitsOffset = 0x4DA8; // Cubits
 static constexpr uintptr_t recubesOffset = 0x4DCC; // Recubes
-
-// Tick speed
-static constexpr uintptr_t gameSpeedPointerBaseOffset = 0x309EBC; // Typically this wil be updated every steam update, but the offsets are usually stable. Check this first.
-static constexpr uintptr_t gameSpeedPointerInnerOffset = 0xBC4; // 
-
 
 // Generic helpers to read/write floats at a base + offset using a process handle.
 inline bool ReadFloatAt(HANDLE hProcess, uintptr_t base, uintptr_t off, float& out) {
