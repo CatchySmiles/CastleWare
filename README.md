@@ -21,3 +21,6 @@ Because of the nature of external memory editors, your anti-virus may flag Castl
   - Account Manager
   - Cubit & Recube count display
   - Binding options for each setting
+
+
+No internet or gpu needed to run
